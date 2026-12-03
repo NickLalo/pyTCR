@@ -52,3 +52,15 @@ The outputs of the TCD model contains TC track data. The dataset covers the hist
 The IBTrACS project is the most complete global observations of tropical cyclones dataset. It merges recent and historical tropical cyclone data from multiple agencies to create a unified, publicly available, best-track dataset that improves inter-agency comparisons.
 
 See the [Technical Documentation of IBTrACS](https://www.ncei.noaa.gov/products/international-best-track-archive) for more information.
+
+`load_best_tracks_obs` reads the reported maximum sustained wind from
+`usa_wind` and returns `wind_tc` in m/s. For example, a reported 100 kt
+becomes approximately 51.44 m/s. The loader also returns a scalar storm
+translation speed in m/s.
+
+The snapshot routine `wind.calculate_upward_velocity_field` expects maximum
+**circular** wind and the eastward and northward components of translation
+in knots, radius of maximum wind in km, and vector shear in m/s. Converting
+`wind_tc` back to knots restores the reported ground-relative wind speed.
+Preparing a storm-relative circular maximum from that observation is a
+separate modeling choice.

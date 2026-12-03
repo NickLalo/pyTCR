@@ -248,7 +248,9 @@ def load_best_tracks_obs(fname, year_start, year_end):
     basin_tc : numpy.ndarray
         Names of ocean basins.
     wind_tc : numpy.ndarray
-        Circular wind speeds of tropical cyclones (m/s).
+        Reported maximum sustained winds from IBTrACS usa_wind (m/s).
+        The loader converts units only. Storm motion is still included in
+        the reported ground-relative wind.
     speed_tc : numpy.ndarray
         Translational velocities of tropical cyclones (m/s).
     """
